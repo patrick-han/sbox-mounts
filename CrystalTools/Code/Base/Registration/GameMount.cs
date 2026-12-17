@@ -6,10 +6,16 @@ namespace CrystalTools.Base;
 
 abstract partial class GameMount : BaseGameMount
 {
-	/// <inheritdoc/>
 	public abstract override long? SteamAppId { get; }
 
-	protected BaseFileSystem Files { get; private set; }
+    /// <summary>
+	/// https://lr-research-team.github.io/wiki/file-formats/archive-formats/white-bin/
+    /// File list file, relative to the game's installation
+	/// </summary>
+	protected abstract string ContentPath { get; }
+
+	internal BaseFileSystem Files { get; private set; }
+	Content content;
 
     protected override void Initialize( InitializeContext context )
     {
@@ -22,7 +28,9 @@ abstract partial class GameMount : BaseGameMount
 
     protected override Task Mount( MountContext context )
     {
-        IsMounted = true;
-        return Task.CompletedTask;
+        content = new Content( this );
+		content.Index( context, ContentPath );
+		IsMounted = true;
+		return Task.CompletedTask;
     }
 }
