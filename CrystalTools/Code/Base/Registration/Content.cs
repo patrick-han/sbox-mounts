@@ -9,10 +9,10 @@ namespace CrystalTools.Base;
 sealed class Content( GameMount mount )
 {
     readonly BaseFileSystem files = mount.Files;
-    public void Index( MountContext context, string path )
+    public void Index( MountContext context, string fileList )
 	{
 		var whiteFileList = new WhiteFileList();
-		whiteFileList.Index(files, path);
+		whiteFileList.Index(files, fileList);
 	}
 
 }
