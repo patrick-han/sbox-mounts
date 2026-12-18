@@ -33,7 +33,7 @@ abstract partial class GameMount : BaseGameMount
         content = new Content( this );
         foreach (var pair in ContentArchivePairs)
         {
-            content.Index(context, pair.FileList);
+            content.Index(context, pair);
         }
 		IsMounted = true;
 		return Task.CompletedTask;
